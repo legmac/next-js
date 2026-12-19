@@ -1,0 +1,8 @@
+include:
+  - project: "nx/gitlab-ci-templates"
+    ref: master
+    file: "/templates/frontend.yml"
+
+variables:
+  DEPLOY_FILE: "deploy.yml"
+  

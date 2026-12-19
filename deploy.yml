@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stub
+  namespace: messenger-stage
+  labels:
+    app: stub
+    version: v0.1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stub
+  template:
+    metadata:
+      labels:
+        app: stub
+        version: v0.1
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 2000
+        fsGroup: 3000
+      containers:
+        - name: stub
+          resources:
+            limits:
+              memory: 300Mi
+              cpu: 300m
+              ephemeral-storage: "512Mi"
+            requests:
+              memory: 100Mi
+              cpu: 10m
+              ephemeral-storage: "128Mi"
+          image: reg.a7ru.app/products/anykey.pro/fe/stub:64e4b6a7
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+      imagePullSecrets:
+        - name: regcred
+ 
