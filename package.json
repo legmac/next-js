@@ -10,7 +10,7 @@
     "format": "biome format --write"
   },
     "engines": {
-    "node": "25.x"
+    "node": "26.x"
   },
   "dependencies": {
     "next": "16.5.0",
